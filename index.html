@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교실 탈출 프로젝트 — 범인 잡기</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="badge">기밀 파일</span>
+        <span class="badge sub">교탈프</span>
+        <h1>교실 탈출 프로젝트</h1>
+        <div style="font-family:'Noto Serif KR',serif; font-size:22px; color:var(--muted); margin-bottom:6px; letter-spacing:0.06em; font-weight:600;">— 범인 잡기 —</div>
+        <div class="subtext">마침내 범인을 추적하라 — 8개의 단서가 사건을 닫는다</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="secondary" id="qrBtn">📱 QR 코드</button>
+        <button class="secondary" id="resetTop">🔒 처음으로</button>
+      </div>
+    </div>
+
+    <!-- ── QR 모달 ── -->
+    <div class="qr-overlay" id="qrOverlay">
+      <div class="qr-card">
+        <div class="qr-title">📱 접속 QR 코드</div>
+        <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fclassroomescapeproject4.netlify.app%2F" alt="QR 코드" />
+        <div class="qr-url">classroomescapeproject4.netlify.app</div>
+        <button class="secondary" id="qrCloseBtn" style="margin-top:18px; color:var(--ink); border-color:var(--border);">닫기</button>
+      </div>
+    </div>
+
+    <!-- ── 시작 패널 ── -->
+    <section id="startPanel" class="panel">
+      <div class="card hero">
+        <div>
+          <div class="case-num">사건 개요 CASE FILE #004</div>
+          <h2 style="font-family:'Noto Serif KR',serif; font-size:26px; margin:14px 0 12px; letter-spacing:0.03em;">범인은 특정됐다. 이제 잡아야 한다.<br>8개의 단서로 사건을 완전히 닫아라.</h2>
+          <p style="font-family:'Noto Serif KR',serif; color:var(--ink); line-height:2; font-size:15px; margin-bottom:16px; border-left:3px solid var(--gold); padding-left:14px; background:var(--paper); padding:12px 14px;">계단의 그림자가 마침내 이름을 얻었다.<br>하지만 이름을 아는 것과 잡는 것은 다르다.<br>결정적 증거 하나만이 이 사건을 닫을 수 있다.</p>
+          <p style="color:var(--muted); line-height:1.9; font-size:13px;">문제 이미지를 분석하고 정답을 입력하면<br>다음 단서로 이동합니다. 제한 시도를 넘기면<br>처음부터 다시 시작됩니다.</p>
+          <div style="background:var(--paper); border:1px solid rgba(0,0,0,0.12); border-left:3px solid var(--red); border-radius:2px; padding:14px 16px; margin:16px 0; line-height:1.9; color:var(--muted); font-size:13px;">
+            🔍 정답을 맞히면 자동으로 다음 문제로 이동합니다.<br>
+            ✍️ 쉼표 없이 정답을 입력하세요.<br>
+            ❤️ 하트 15개가 모두 사라지면 1번부터 다시 시작합니다.
+          </div>
+          <button class="primary" id="startBtn" style="padding:14px 32px; font-size:15px;">🔍 수사 시작</button>
+        </div>
+        <div class="card dark" style="box-shadow:none; border-radius:2px;">
+          <div>
+            <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;">오늘의 임무</div>
+            <div style="font-family:'Noto Serif KR',serif; font-size:24px; font-weight:700; margin-top:10px; line-height:1.4; letter-spacing:0.04em;">범인을<br>검거하라</div>
+          </div>
+          <div class="grid2" style="margin-top:24px;">
+            <div class="mini">
+              <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">단서 수</div>
+              <div style="font-size:28px; font-weight:700; margin-top:8px; font-family:'Noto Serif KR',serif; color:var(--gold);">8</div>
+            </div>
+            <div class="mini">
+              <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">제한 횟수</div>
+              <div style="font-size:28px; font-weight:700; margin-top:8px; font-family:'Noto Serif KR',serif; color:var(--red-dim);">15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 게임 패널 ── -->
+    <section id="gamePanel" class="panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="status">
+          <div>
+            <div style="color:var(--muted); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px;">진행 상황</div>
+            <div id="progress" style="font-weight:700; font-size:18px; font-family:'Noto Serif KR',serif;">문제 1 / 9</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div class="pill"><span id="lifeText">정답 도전 횟수 15 / 15</span></div>
+            <div id="hearts" class="hearts"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="problem-head">
+          <div>
+            <div id="problemTitle" style="font-size:26px; font-weight:700; font-family:'Noto Serif KR',serif;">1번 문제</div>
+            <div class="instruction">정답 칸에 쉼표 없이 입력하시오.</div>
+            <div id="problemNote" class="note" style="display:none;"></div>
+          </div>
+          <div class="pill" id="problemNo" style="font-family:'Noto Serif KR',serif; font-size:12px; letter-spacing:0.1em;">문제 번호 1</div>
+        </div>
+
+        <div class="imgbox" id="problemMedia"></div>
+
+        <div class="controls">
+          <input id="answerInput" type="text" placeholder="단서를 해독하여 정답을 입력하세요" autocomplete="off" />
+          <button class="primary" id="submitBtn">🔍 정답 입력</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 엔딩 오버레이 (스토리 1 결말 + 범인 공개) ── -->
+  <div class="ending-overlay" id="endingOverlay">
+    <div class="ending-scene">
+      <!-- 1단계: 실루엣 -->
+      <div class="ending-sil-wrap" id="endingSilhouette">
+        <svg class="ending-sil-svg" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="endSilGrad" cx="50%" cy="30%" r="60%">
+              <stop offset="0%"  stop-color="#1a1a2e"/>
+              <stop offset="100%" stop-color="#06060e"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="30" r="20" fill="url(#endSilGrad)"/>
+          <path d="M28 58 Q24 110 20 160 L36 160 L42 120 L58 120 L64 160 L80 160 Q76 110 72 58 Q62 50 50 50 Q38 50 28 58Z" fill="url(#endSilGrad)"/>
+          <path d="M28 62 Q10 90 14 128 L24 124 Q20 96 34 74Z" fill="url(#endSilGrad)"/>
+          <path d="M72 62 Q90 90 86 128 L76 124 Q80 96 66 74Z" fill="url(#endSilGrad)"/>
+          <text x="50" y="95" text-anchor="middle" font-size="28" font-family="serif"
+                fill="rgba(160,28,28,0.72)" font-weight="700">!</text>
+          <ellipse cx="43" cy="28" rx="4" ry="3" fill="rgba(160,28,28,0.45)"/>
+          <ellipse cx="57" cy="28" rx="4" ry="3" fill="rgba(160,28,28,0.45)"/>
+        </svg>
+        <div class="ending-sil-label">범인의 정체는...</div>
+      </div>
+      <!-- 2단계: 카피바라 공개 -->
+      <div class="ending-capybara-wrap" id="endingCapybara">
+        <img src="capybara.jpg" alt="범인 카피바라" class="capybara-img" />
+        <div class="capybara-name-badge">🦫 용의자 : 카피바라</div>
+      </div>
+    </div>
+    <div class="ending-dialogue-box" id="endingDialogueBox">
+      <div class="ending-ep-badge" id="endingBadge">CASE CLOSED</div>
+      <div class="ending-text" id="endingText"></div>
+      <div class="ending-cursor" id="endingCursor">|</div>
+      <div class="ending-footer">
+        <div class="ending-dots" id="endingDots"></div>
+        <button class="intro-btn small" id="endingNextBtn" style="display:none;">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 성공 오버레이 ── -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <canvas id="fireworks"></canvas>
+      <div class="success-inner">
+        <div class="icon">🎖️</div>
+        <h2>교실 탈출 완료</h2>
+        <p style="font-family:'Noto Serif KR',serif;">수사가 끝났다. 범인은 붙잡혔고, 사건은 종결됐다.<br>— 스토리 1의 마지막 챕터를 완료했습니다.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 인트로 1: 타이틀 화면 ── -->
+  <div class="intro-overlay active" id="intro1Panel">
+    <div class="intro1-content">
+      <div class="intro1-label">CLASSROOM ESCAPE PROJECT</div>
+      <h1 class="intro1-title">교실 탈출 프로젝트</h1>
+      <div class="intro1-sub">— 범인 잡기 —</div>
+      <button class="intro-btn" id="intro1NextBtn">다음 ▶</button>
+      <button class="intro-btn small" id="intro1QrBtn" style="margin-top:16px; opacity:0.6;">📱 QR 코드</button>
+    </div>
+  </div>
+
+  <!-- ── 인트로 2: 교실 장면 + 대화 ── -->
+  <div class="intro-overlay" id="intro2Panel">
+    <div class="classroom-scene">
+      <div class="classroom-ceiling"></div>
+      <div class="classroom-window left-win"></div>
+      <div class="classroom-window right-win"></div>
+      <div class="classroom-board">
+        <div class="chalk-text">
+          <span class="chalk-line1">교실 탈출 프로젝트</span>
+          <span class="chalk-divider">— 범인 잡기 —</span>
+          <span class="chalk-credit">created by. 민프피</span>
+        </div>
+      </div>
+      <div class="classroom-floor">
+        <div class="desk-row">
+          <div class="desk-unit"></div>
+          <div class="desk-unit"></div>
+          <div class="desk-unit"></div>
+          <div class="desk-unit"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 범인 실루엣 (2번째 대사에서 등장 — 정체 파악됨, 붉은 눈) -->
+    <div class="silhouette-wrap" id="silhouetteWrap">
+      <svg class="silhouette-svg" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="silGrad" cx="50%" cy="30%" r="60%">
+            <stop offset="0%"  stop-color="#1a1a2e"/>
+            <stop offset="100%" stop-color="#06060e"/>
+          </radialGradient>
+          <filter id="silGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+        <!-- 머리 -->
+        <circle cx="50" cy="30" r="20" fill="url(#silGrad)"/>
+        <!-- 몸통 -->
+        <path d="M28 58 Q24 110 20 160 L36 160 L42 120 L58 120 L64 160 L80 160 Q76 110 72 58 Q62 50 50 50 Q38 50 28 58Z" fill="url(#silGrad)"/>
+        <!-- 왼팔 -->
+        <path d="M28 62 Q10 90 14 128 L24 124 Q20 96 34 74Z" fill="url(#silGrad)"/>
+        <!-- 오른팔 -->
+        <path d="M72 62 Q90 90 86 128 L76 124 Q80 96 66 74Z" fill="url(#silGrad)"/>
+        <!-- 느낌표 (정체 파악 완료) -->
+        <text x="50" y="95" text-anchor="middle" font-size="28" font-family="serif"
+              fill="rgba(160,28,28,0.72)" font-weight="700">!</text>
+        <!-- 눈 광채 — 붉은빛 (위험한 범인) -->
+        <ellipse cx="43" cy="28" rx="4" ry="3" fill="rgba(160,28,28,0.45)"/>
+        <ellipse cx="57" cy="28" rx="4" ry="3" fill="rgba(160,28,28,0.45)"/>
+      </svg>
+    </div>
+
+    <div class="dialogue-box">
+      <div class="dialogue-speaker">◆</div>
+      <div class="dialogue-text" id="introDialogueText"></div>
+      <div class="dialogue-cursor" id="dialogueCursor">|</div>
+      <div class="dialogue-footer">
+        <div class="dialogue-dots" id="dialogueDots">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button class="intro-btn small" id="introNextBtn" style="display:none;">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="credit">created by. 민프피</div>
+
+  <!-- 분필 질감 SVG 필터 -->
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="chalk">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
